@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Создать задачу</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    
+<div class="nav">
+    <a href="{{ url_for('dashboard') }}">Задачи</a>
+    <a href="{{ url_for('new_task') }}">Создать задачу</a>
+    <a href="{{ url_for('employees') }}">Справочник</a>
+    <a href="{{ url_for('logout') }}">Выйти</a>
+</div>
+
+
+    <div class="card">
+        <h1>Создать задачу</h1>
+
+        <form method="post">
+            <label>Выбрать сотрудника из справочника</label>
+            <select name="employee_index">
+                <option value="">Не выбирать</option>
+                {% for employee in employees %}
+                <option value="{{ loop.index0 }}">{{ employee.name }} — {{ employee.email }}</option>
+                {% endfor %}
+            </select>
+
+            <p class="hint">Если выбрал сотрудника из списка, имя и email ниже можно не заполнять.</p>
+
+            <label>Адресат</label>
+            <input name="name" placeholder="Например: Алексей">
+
+            <label>Email</label>
+            <input name="email" placeholder="example@mail.com">
+
+            <label>Задача</label>
+            <textarea name="task" placeholder="Подготовить отчёт"></textarea>
+
+            <label>Срок</label>
+            <input name="deadline" placeholder="2026-04-05 18:00">
+
+            <label class="checkbox">
+                <input type="checkbox" name="save" value="yes">
+                Сохранить сотрудника в справочник
+            </label>
+
+            <button type="submit">Продолжить</button>
+        </form>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Задачи</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Помощник для постановки задач</h1>
+    
+<div class="nav">
+    <a href="{{ url_for('dashboard') }}">Задачи</a>
+    <a href="{{ url_for('new_task') }}">Создать задачу</a>
+    <a href="{{ url_for('employees') }}">Справочник</a>
+    <a href="{{ url_for('logout') }}">Выйти</a>
+</div>
+
+
+    <h2>Активные задачи</h2>
+
+    {% if tasks %}
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Адресат</th>
+            <th>Email</th>
+            <th>Задача</th>
+            <th>Срок</th>
+            <th>Действия</th>
+        </tr>
+        {% for task in tasks %}
+        <tr>
+            <td>{{ task.id }}</td>
+            <td>{{ task.assignee_name }}</td>
+            <td>{{ task.assignee_email }}</td>
+            <td>{{ task.task_text }}</td>
+            <td>{{ task.deadline_text }}</td>
+            <td class="actions">
+                <form method="post" action="{{ url_for('done', task_id=task.id) }}">
+                    <button type="submit">Выполнено</button>
+                </form>
+                <form method="post" action="{{ url_for('cancel', task_id=task.id) }}">
+                    <button class="danger" type="submit">Отмена</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>Активных задач пока нет.</p>
+    {% endif %}
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Подтверждение</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="card">
+    <h1>Подтверждение</h1>
+
+    <div class="preview">
+        <p><b>Адресат:</b> {{ draft.name }}</p>
+        <p><b>Email:</b> {{ draft.email }}</p>
+        <p><b>Задача:</b> {{ draft.task }}</p>
+        <p><b>Срок:</b> {{ draft.deadline }}</p>
+    </div>
+
+    <form method="post">
+        <button type="submit" name="action" value="send">Отправить</button>
+        <button class="danger" type="submit" name="action" value="cancel">Отмена</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Выдать задачу</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    
+<div class="nav">
+    <a href="{{ url_for('dashboard') }}">Задачи</a>
+    <a href="{{ url_for('new_task') }}">Создать задачу</a>
+    <a href="{{ url_for('employees') }}">Справочник</a>
+    <a href="{{ url_for('logout') }}">Выйти</a>
+</div>
+
+
+    <div class="card">
+        <h1>Выдать задачу сотруднику</h1>
+
+        <div class="preview">
+            <p><b>Сотрудник:</b> {{ employee.name }}</p>
+            <p><b>Email:</b> {{ employee.email }}</p>
+        </div>
+
+        <form method="post">
+            <label>Задача</label>
+            <textarea name="task" placeholder="Подготовить отчёт"></textarea>
+
+            <label>Срок</label>
+            <input name="deadline" placeholder="2026-04-05 18:00">
+
+            <button type="submit">Продолжить</button>
+        </form>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

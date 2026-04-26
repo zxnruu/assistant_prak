@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Справочник</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    
+<div class="nav">
+    <a href="{{ url_for('dashboard') }}">Задачи</a>
+    <a href="{{ url_for('new_task') }}">Создать задачу</a>
+    <a href="{{ url_for('employees') }}">Справочник</a>
+    <a href="{{ url_for('logout') }}">Выйти</a>
+</div>
+
+
+    <div class="card">
+        <h1>Справочник сотрудников</h1>
+
+        <form method="post">
+            <label>Имя сотрудника</label>
+            <input name="name" placeholder="Например: Алексей">
+
+            <label>Email</label>
+            <input name="email" placeholder="example@mail.com">
+
+            <button type="submit">Добавить сотрудника</button>
+        </form>
+
+        {% if message %}
+        <p class="success">{{ message }}</p>
+        {% endif %}
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+    </div>
+
+    <h2>Список сотрудников</h2>
+
+    {% if employees %}
+    <table>
+        <tr>
+            <th>№</th>
+            <th>Имя</th>
+            <th>Email</th>
+            <th>Действия</th>
+        </tr>
+        {% for employee in employees %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.email }}</td>
+            <td class="actions">
+                <a class="mini-button" href="{{ url_for('employee_task', index=loop.index0) }}">Выдать задачу</a>
+                <form method="post" action="{{ url_for('employees_delete', index=loop.index0) }}">
+                    <button class="danger" type="submit">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>Справочник пока пуст.</p>
+    {% endif %}
+</div>
+</body>
+</html>
